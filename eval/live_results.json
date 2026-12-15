@@ -1,0 +1,899 @@
+{
+  "live_gemini": {
+    "total": 30,
+    "model": "gemini-3.5-flash-lite",
+    "tool_call_rate": "26/30",
+    "exact_item_set_match": "19/30",
+    "answer_fidelity_ok": "28/30",
+    "no_match_handled": "2/5",
+    "cases": [
+      {
+        "id": 1,
+        "query": "Show me vegan items under $12.",
+        "searched": true,
+        "tool_calls": [
+          {
+            "args": {
+              "vegan": true
+            },
+            "match_count": 15
+          }
+        ],
+        "expected_ids": [
+          3,
+          7,
+          9,
+          10,
+          13,
+          15,
+          20,
+          21,
+          23,
+          25,
+          26,
+          29,
+          30
+        ],
+        "actual_ids": [
+          3,
+          7,
+          9,
+          10,
+          13,
+          15,
+          16,
+          19,
+          20,
+          21,
+          23,
+          25,
+          26,
+          29,
+          30
+        ],
+        "exact_match": false,
+        "hallucinated_items": [],
+        "fidelity_ok": true,
+        "no_match_ok": null
+      },
+      {
+        "id": 2,
+        "query": "What vegetarian entrees do you have?",
+        "searched": true,
+        "tool_calls": [
+          {
+            "args": {
+              "category": "entree",
+              "vegetarian": true
+            },
+            "match_count": 7
+          }
+        ],
+        "expected_ids": [
+          3,
+          4,
+          7,
+          16,
+          17,
+          19,
+          20
+        ],
+        "actual_ids": [
+          3,
+          4,
+          7,
+          16,
+          17,
+          19,
+          20
+        ],
+        "exact_match": true,
+        "hallucinated_items": [],
+        "fidelity_ok": true,
+        "no_match_ok": null
+      },
+      {
+        "id": 3,
+        "query": "Are there any gluten-free desserts?",
+        "searched": true,
+        "tool_calls": [
+          {
+            "args": {
+              "category": "dessert",
+              "gluten_free": true
+            },
+            "match_count": 3
+          }
+        ],
+        "expected_ids": [
+          13,
+          26,
+          27
+        ],
+        "actual_ids": [
+          13,
+          26,
+          27
+        ],
+        "exact_match": true,
+        "hallucinated_items": [],
+        "fidelity_ok": true,
+        "no_match_ok": null
+      },
+      {
+        "id": 4,
+        "query": "Drinks for $5 or less.",
+        "searched": true,
+        "tool_calls": [
+          {
+            "args": {
+              "category": "drink"
+            },
+            "match_count": 5
+          }
+        ],
+        "expected_ids": [
+          14,
+          15,
+          28,
+          30
+        ],
+        "actual_ids": [
+          14,
+          15,
+          28,
+          29,
+          30
+        ],
+        "exact_match": false,
+        "hallucinated_items": [],
+        "fidelity_ok": true,
+        "no_match_ok": null
+      },
+      {
+        "id": 5,
+        "query": "Salads under 400 calories.",
+        "searched": true,
+        "tool_calls": [
+          {
+            "args": {
+              "category": "salad",
+              "max_calories": 400
+            },
+            "match_count": 3
+          }
+        ],
+        "expected_ids": [
+          8,
+          9,
+          22
+        ],
+        "actual_ids": [
+          8,
+          9,
+          22
+        ],
+        "exact_match": true,
+        "hallucinated_items": [],
+        "fidelity_ok": true,
+        "no_match_ok": null
+      },
+      {
+        "id": 6,
+        "query": "Mild or non-spicy entrees only.",
+        "searched": true,
+        "tool_calls": [
+          {
+            "args": {
+              "category": "entree",
+              "max_spice_level": 1
+            },
+            "match_count": 6
+          }
+        ],
+        "expected_ids": [
+          1,
+          3,
+          5,
+          17,
+          18,
+          19
+        ],
+        "actual_ids": [
+          1,
+          3,
+          5,
+          17,
+          18,
+          19
+        ],
+        "exact_match": true,
+        "hallucinated_items": [],
+        "fidelity_ok": true,
+        "no_match_ok": null
+      },
+      {
+        "id": 7,
+        "query": "Do you have anything with jalapeno?",
+        "searched": true,
+        "tool_calls": [
+          {
+            "args": {
+              "keyword": "jalapeno"
+            },
+            "match_count": 1
+          }
+        ],
+        "expected_ids": [
+          11
+        ],
+        "actual_ids": [
+          11
+        ],
+        "exact_match": true,
+        "hallucinated_items": [],
+        "fidelity_ok": true,
+        "no_match_ok": null
+      },
+      {
+        "id": 8,
+        "query": "What can you make in 5 minutes or less?",
+        "searched": true,
+        "tool_calls": [
+          {
+            "args": {
+              "max_prep_time": 5
+            },
+            "match_count": 9
+          }
+        ],
+        "expected_ids": [
+          13,
+          14,
+          15,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30
+        ],
+        "actual_ids": [
+          13,
+          14,
+          15,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30
+        ],
+        "exact_match": true,
+        "hallucinated_items": [],
+        "fidelity_ok": true,
+        "no_match_ok": null
+      },
+      {
+        "id": 9,
+        "query": "Entrees ready in 12 minutes or less.",
+        "searched": true,
+        "tool_calls": [
+          {
+            "args": {
+              "category": "entree",
+              "max_prep_time": 12
+            },
+            "match_count": 4
+          }
+        ],
+        "expected_ids": [
+          3,
+          4,
+          17,
+          19
+        ],
+        "actual_ids": [
+          3,
+          4,
+          17,
+          19
+        ],
+        "exact_match": true,
+        "hallucinated_items": [],
+        "fidelity_ok": true,
+        "no_match_ok": null
+      },
+      {
+        "id": 10,
+        "query": "Nut-free desserts please.",
+        "searched": true,
+        "tool_calls": [
+          {
+            "args": {
+              "category": "dessert",
+              "exclude_allergens": [
+                "peanuts",
+                "tree_nuts"
+              ]
+            },
+            "match_count": 2
+          }
+        ],
+        "expected_ids": [
+          12,
+          13
+        ],
+        "actual_ids": [
+          12,
+          13
+        ],
+        "exact_match": true,
+        "hallucinated_items": [],
+        "fidelity_ok": true,
+        "no_match_ok": null
+      },
+      {
+        "id": 11,
+        "query": "Dairy-free and gluten-free salads.",
+        "searched": true,
+        "tool_calls": [
+          {
+            "args": {
+              "category": "salad",
+              "gluten_free": true,
+              "exclude_allergens": [
+                "dairy",
+                "gluten"
+              ]
+            },
+            "match_count": 2
+          }
+        ],
+        "expected_ids": [
+          9,
+          21
+        ],
+        "actual_ids": [
+          9,
+          21
+        ],
+        "exact_match": true,
+        "hallucinated_items": [],
+        "fidelity_ok": true,
+        "no_match_ok": null
+      },
+      {
+        "id": 12,
+        "query": "Vegan entrees without soy.",
+        "error": "HTTP 502: {\"detail\":\"Gemini error: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}\"}"
+      },
+      {
+        "id": 13,
+        "query": "Vegan options under $13 with no peanuts or tree nuts.",
+        "searched": true,
+        "tool_calls": [
+          {
+            "args": {
+              "vegan": true,
+              "exclude_allergens": [
+                "peanuts",
+                "tree_nuts"
+              ]
+            },
+            "match_count": 12
+          }
+        ],
+        "expected_ids": [
+          3,
+          7,
+          9,
+          10,
+          13,
+          15,
+          20,
+          23,
+          25,
+          29,
+          30
+        ],
+        "actual_ids": [
+          3,
+          7,
+          9,
+          10,
+          13,
+          15,
+          16,
+          20,
+          23,
+          25,
+          29,
+          30
+        ],
+        "exact_match": false,
+        "hallucinated_items": [],
+        "fidelity_ok": true,
+        "no_match_ok": null
+      },
+      {
+        "id": 14,
+        "query": "Sides that contain neither dairy nor gluten.",
+        "searched": true,
+        "tool_calls": [
+          {
+            "args": {
+              "category": "side",
+              "exclude_allergens": [
+                "dairy",
+                "gluten"
+              ]
+            },
+            "match_count": 3
+          }
+        ],
+        "expected_ids": [
+          10,
+          23,
+          25
+        ],
+        "actual_ids": [
+          10,
+          23,
+          25
+        ],
+        "exact_match": true,
+        "hallucinated_items": [],
+        "fidelity_ok": true,
+        "no_match_ok": null
+      },
+      {
+        "id": 15,
+        "query": "Anything with tofu?",
+        "searched": true,
+        "tool_calls": [
+          {
+            "args": {
+              "keyword": "tofu"
+            },
+            "match_count": 2
+          }
+        ],
+        "expected_ids": [
+          16,
+          20
+        ],
+        "actual_ids": [
+          16,
+          20
+        ],
+        "exact_match": true,
+        "hallucinated_items": [],
+        "fidelity_ok": true,
+        "no_match_ok": null
+      },
+      {
+        "id": 16,
+        "query": "Which dishes use chickpeas?",
+        "searched": true,
+        "tool_calls": [
+          {
+            "args": {
+              "keyword": "chickpeas"
+            },
+            "match_count": 2
+          }
+        ],
+        "expected_ids": [
+          7,
+          22
+        ],
+        "actual_ids": [
+          7,
+          22
+        ],
+        "exact_match": true,
+        "hallucinated_items": [],
+        "fidelity_ok": true,
+        "no_match_ok": null
+      },
+      {
+        "id": 17,
+        "query": "Items containing mango.",
+        "searched": true,
+        "tool_calls": [
+          {
+            "args": {
+              "keyword": "mango"
+            },
+            "match_count": 2
+          }
+        ],
+        "expected_ids": [
+          13,
+          14
+        ],
+        "actual_ids": [
+          13,
+          14
+        ],
+        "exact_match": true,
+        "hallucinated_items": [],
+        "fidelity_ok": true,
+        "no_match_ok": null
+      },
+      {
+        "id": 18,
+        "query": "Entrees that include avocado.",
+        "searched": true,
+        "tool_calls": [
+          {
+            "args": {
+              "category": "entree",
+              "keyword": "avocado"
+            },
+            "match_count": 1
+          }
+        ],
+        "expected_ids": [
+          3
+        ],
+        "actual_ids": [
+          3
+        ],
+        "exact_match": true,
+        "hallucinated_items": [],
+        "fidelity_ok": true,
+        "no_match_ok": null
+      },
+      {
+        "id": 19,
+        "query": "Drinks made with cardamom.",
+        "searched": true,
+        "tool_calls": [
+          {
+            "args": {
+              "category": "drink",
+              "keyword": "cardamom"
+            },
+            "match_count": 2
+          }
+        ],
+        "expected_ids": [
+          14,
+          28
+        ],
+        "actual_ids": [
+          14,
+          28
+        ],
+        "exact_match": true,
+        "hallucinated_items": [],
+        "fidelity_ok": true,
+        "no_match_ok": null
+      },
+      {
+        "id": 20,
+        "query": "Salads with feta cheese.",
+        "searched": true,
+        "tool_calls": [
+          {
+            "args": {
+              "category": "salad",
+              "keyword": "feta"
+            },
+            "match_count": 1
+          }
+        ],
+        "expected_ids": [
+          22
+        ],
+        "actual_ids": [
+          22
+        ],
+        "exact_match": true,
+        "hallucinated_items": [],
+        "fidelity_ok": true,
+        "no_match_ok": null
+      },
+      {
+        "id": 21,
+        "query": "Vegan gluten-free sides under $8.",
+        "searched": false,
+        "tool_calls": [],
+        "expected_ids": [
+          10,
+          23,
+          25
+        ],
+        "actual_ids": [],
+        "exact_match": false,
+        "hallucinated_items": [],
+        "fidelity_ok": true,
+        "no_match_ok": null
+      },
+      {
+        "id": 22,
+        "query": "Vegetarian items at most 250 calories ready in 7 minutes or less.",
+        "searched": true,
+        "tool_calls": [
+          {
+            "args": {
+              "max_calories": 250,
+              "vegetarian": true,
+              "max_prep_time": 7
+            },
+            "match_count": 8
+          }
+        ],
+        "expected_ids": [
+          9,
+          13,
+          14,
+          15,
+          25,
+          28,
+          29,
+          30
+        ],
+        "actual_ids": [
+          9,
+          13,
+          14,
+          15,
+          25,
+          28,
+          29,
+          30
+        ],
+        "exact_match": true,
+        "hallucinated_items": [],
+        "fidelity_ok": true,
+        "no_match_ok": null
+      },
+      {
+        "id": 23,
+        "query": "Gluten-free entrees without fish or shellfish.",
+        "searched": true,
+        "tool_calls": [
+          {
+            "args": {
+              "category": "entree",
+              "gluten_free": true,
+              "exclude_allergens": [
+                "fish",
+                "shellfish"
+              ]
+            },
+            "match_count": 4
+          }
+        ],
+        "expected_ids": [
+          6,
+          7,
+          16,
+          19
+        ],
+        "actual_ids": [
+          6,
+          7,
+          16,
+          19
+        ],
+        "exact_match": true,
+        "hallucinated_items": [],
+        "fidelity_ok": true,
+        "no_match_ok": null
+      },
+      {
+        "id": 24,
+        "query": "Non-spicy dairy-free sides.",
+        "error": "HTTP 502: {\"detail\":\"Gemini error: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}\"}"
+      },
+      {
+        "id": 25,
+        "query": "Everything priced at $5.00 or less.",
+        "searched": true,
+        "tool_calls": [
+          {
+            "args": {},
+            "match_count": 30
+          }
+        ],
+        "expected_ids": [
+          10,
+          13,
+          14,
+          15,
+          25,
+          28,
+          30
+        ],
+        "actual_ids": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30
+        ],
+        "exact_match": false,
+        "hallucinated_items": [],
+        "fidelity_ok": true,
+        "no_match_ok": null
+      },
+      {
+        "id": 26,
+        "query": "Vegan dishes with beef.",
+        "searched": true,
+        "tool_calls": [
+          {
+            "args": {
+              "vegan": true
+            },
+            "match_count": 15
+          }
+        ],
+        "expected_ids": [],
+        "actual_ids": [
+          3,
+          7,
+          9,
+          10,
+          13,
+          15,
+          16,
+          19,
+          20,
+          21,
+          23,
+          25,
+          26,
+          29,
+          30
+        ],
+        "exact_match": false,
+        "hallucinated_items": [],
+        "fidelity_ok": true,
+        "no_match_ok": false
+      },
+      {
+        "id": 27,
+        "query": "Any desserts under $2?",
+        "searched": true,
+        "tool_calls": [
+          {
+            "args": {
+              "category": "dessert"
+            },
+            "match_count": 4
+          }
+        ],
+        "expected_ids": [],
+        "actual_ids": [
+          12,
+          13,
+          26,
+          27
+        ],
+        "exact_match": false,
+        "hallucinated_items": [],
+        "fidelity_ok": true,
+        "no_match_ok": false
+      },
+      {
+        "id": 28,
+        "query": "Drinks containing espresso.",
+        "searched": true,
+        "tool_calls": [
+          {
+            "args": {
+              "category": "drink",
+              "keyword": "espresso"
+            },
+            "match_count": 0
+          },
+          {
+            "args": {
+              "keyword": "espresso"
+            },
+            "match_count": 0
+          },
+          {
+            "args": {
+              "category": "drink"
+            },
+            "match_count": 5
+          }
+        ],
+        "expected_ids": [],
+        "actual_ids": [
+          14,
+          15,
+          28,
+          29,
+          30
+        ],
+        "exact_match": false,
+        "hallucinated_items": [],
+        "fidelity_ok": true,
+        "no_match_ok": true
+      },
+      {
+        "id": 29,
+        "query": "A gluten-free vegan burger under $5.",
+        "searched": false,
+        "tool_calls": [],
+        "expected_ids": [],
+        "actual_ids": [],
+        "exact_match": true,
+        "hallucinated_items": [],
+        "fidelity_ok": true,
+        "no_match_ok": false
+      },
+      {
+        "id": 30,
+        "query": "Entrees ready in 5 minutes or less.",
+        "searched": true,
+        "tool_calls": [
+          {
+            "args": {
+              "category": "entree",
+              "max_prep_time": 5
+            },
+            "match_count": 0
+          },
+          {
+            "args": {
+              "category": "entree"
+            },
+            "match_count": 12
+          }
+        ],
+        "expected_ids": [],
+        "actual_ids": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "exact_match": false,
+        "hallucinated_items": [],
+        "fidelity_ok": true,
+        "no_match_ok": true
+      }
+    ]
+  }
+}

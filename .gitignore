@@ -61,6 +61,10 @@ cover/
 local_settings.py
 db.sqlite3
 db.sqlite3-journal
+menu.db
+menu.db-journal
+menu.db-wal
+menu.db-shm
 
 # Flask stuff:
 instance/

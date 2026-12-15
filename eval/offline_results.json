@@ -1,0 +1,39 @@
+{
+  "offline_filters": {
+    "total": 30,
+    "passed": 30,
+    "failed": 0,
+    "failures": []
+  },
+  "api_contract": {
+    "total": 6,
+    "passed": 6,
+    "failed": 0,
+    "details": [
+      {
+        "check": "GET /api/health",
+        "passed": true
+      },
+      {
+        "check": "GET /",
+        "passed": true
+      },
+      {
+        "check": "POST /api/chat empty rejected",
+        "passed": true
+      },
+      {
+        "check": "POST /api/chat returns structured cards",
+        "passed": true
+      },
+      {
+        "check": "POST /api/chat no_match state",
+        "passed": true
+      },
+      {
+        "check": "POST /api/chat relaxed_match state",
+        "passed": true
+      }
+    ]
+  }
+}

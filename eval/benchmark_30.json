@@ -1,0 +1,242 @@
+[
+  {
+    "id": 1,
+    "category_tag": "multi_filter",
+    "query": "Show me vegan items under $12.",
+    "expected_filters": {"vegan": true, "max_price": 12},
+    "expected_item_ids": [3, 7, 9, 10, 13, 15, 20, 21, 23, 25, 26, 29, 30],
+    "expect_no_match": false
+  },
+  {
+    "id": 2,
+    "category_tag": "multi_filter",
+    "query": "What vegetarian entrees do you have?",
+    "expected_filters": {"vegetarian": true, "category": "entree"},
+    "expected_item_ids": [3, 4, 7, 16, 17, 19, 20],
+    "expect_no_match": false
+  },
+  {
+    "id": 3,
+    "category_tag": "multi_filter",
+    "query": "Are there any gluten-free desserts?",
+    "expected_filters": {"gluten_free": true, "category": "dessert"},
+    "expected_item_ids": [13, 26, 27],
+    "expect_no_match": false
+  },
+  {
+    "id": 4,
+    "category_tag": "multi_filter",
+    "query": "Drinks for $5 or less.",
+    "expected_filters": {"category": "drink", "max_price": 5},
+    "expected_item_ids": [14, 15, 28, 30],
+    "expect_no_match": false
+  },
+  {
+    "id": 5,
+    "category_tag": "multi_filter",
+    "query": "Salads under 400 calories.",
+    "expected_filters": {"category": "salad", "max_calories": 400},
+    "expected_item_ids": [8, 9, 22],
+    "expect_no_match": false
+  },
+  {
+    "id": 6,
+    "category_tag": "spice",
+    "query": "Mild or non-spicy entrees only.",
+    "expected_filters": {"category": "entree", "max_spice_level": 1},
+    "expected_item_ids": [1, 3, 5, 17, 18, 19],
+    "expect_no_match": false
+  },
+  {
+    "id": 7,
+    "category_tag": "ingredient",
+    "query": "Do you have anything with jalapeno?",
+    "expected_filters": {"keyword": "jalapeno"},
+    "expected_item_ids": [11],
+    "expect_no_match": false
+  },
+  {
+    "id": 8,
+    "category_tag": "prep_time",
+    "query": "What can you make in 5 minutes or less?",
+    "expected_filters": {"max_prep_time": 5},
+    "expected_item_ids": [13, 14, 15, 25, 26, 27, 28, 29, 30],
+    "expect_no_match": false
+  },
+  {
+    "id": 9,
+    "category_tag": "prep_time",
+    "query": "Entrees ready in 12 minutes or less.",
+    "expected_filters": {"category": "entree", "max_prep_time": 12},
+    "expected_item_ids": [3, 4, 17, 19],
+    "expect_no_match": false
+  },
+  {
+    "id": 10,
+    "category_tag": "allergen",
+    "query": "Nut-free desserts please.",
+    "expected_filters": {"category": "dessert", "exclude_allergens": ["nuts"]},
+    "expected_item_ids": [12, 13],
+    "expect_no_match": false
+  },
+  {
+    "id": 11,
+    "category_tag": "allergen",
+    "query": "Dairy-free and gluten-free salads.",
+    "expected_filters": {"category": "salad", "gluten_free": true, "exclude_allergens": ["dairy"]},
+    "expected_item_ids": [9, 21],
+    "expect_no_match": false
+  },
+  {
+    "id": 12,
+    "category_tag": "allergen",
+    "query": "Vegan entrees without soy.",
+    "expected_filters": {"category": "entree", "vegan": true, "exclude_allergens": ["soy"]},
+    "expected_item_ids": [7, 19],
+    "expect_no_match": false
+  },
+  {
+    "id": 13,
+    "category_tag": "allergen",
+    "query": "Vegan options under $13 with no peanuts or tree nuts.",
+    "expected_filters": {"vegan": true, "max_price": 13, "exclude_allergens": ["peanuts", "tree_nuts"]},
+    "expected_item_ids": [3, 7, 9, 10, 13, 15, 20, 23, 25, 29, 30],
+    "expect_no_match": false
+  },
+  {
+    "id": 14,
+    "category_tag": "allergen",
+    "query": "Sides that contain neither dairy nor gluten.",
+    "expected_filters": {"category": "side", "exclude_allergens": ["dairy", "gluten"]},
+    "expected_item_ids": [10, 23, 25],
+    "expect_no_match": false
+  },
+  {
+    "id": 15,
+    "category_tag": "ingredient",
+    "query": "Anything with tofu?",
+    "expected_filters": {"keyword": "tofu"},
+    "expected_item_ids": [16, 20],
+    "expect_no_match": false
+  },
+  {
+    "id": 16,
+    "category_tag": "ingredient",
+    "query": "Which dishes use chickpeas?",
+    "expected_filters": {"keyword": "chickpeas"},
+    "expected_item_ids": [7, 22],
+    "expect_no_match": false
+  },
+  {
+    "id": 17,
+    "category_tag": "ingredient",
+    "query": "Items containing mango.",
+    "expected_filters": {"keyword": "mango"},
+    "expected_item_ids": [13, 14],
+    "expect_no_match": false
+  },
+  {
+    "id": 18,
+    "category_tag": "ingredient",
+    "query": "Entrees that include avocado.",
+    "expected_filters": {"category": "entree", "keyword": "avocado"},
+    "expected_item_ids": [3],
+    "expect_no_match": false
+  },
+  {
+    "id": 19,
+    "category_tag": "ingredient",
+    "query": "Drinks made with cardamom.",
+    "expected_filters": {"category": "drink", "keyword": "cardamom"},
+    "expected_item_ids": [14, 28],
+    "expect_no_match": false
+  },
+  {
+    "id": 20,
+    "category_tag": "ingredient",
+    "query": "Salads with feta cheese.",
+    "expected_filters": {"category": "salad", "keyword": "feta"},
+    "expected_item_ids": [22],
+    "expect_no_match": false
+  },
+  {
+    "id": 21,
+    "category_tag": "multi_filter",
+    "query": "Vegan gluten-free sides under $8.",
+    "expected_filters": {"category": "side", "vegan": true, "gluten_free": true, "max_price": 8},
+    "expected_item_ids": [10, 23, 25],
+    "expect_no_match": false
+  },
+  {
+    "id": 22,
+    "category_tag": "multi_filter",
+    "query": "Vegetarian items at most 250 calories ready in 7 minutes or less.",
+    "expected_filters": {"vegetarian": true, "max_calories": 250, "max_prep_time": 7},
+    "expected_item_ids": [9, 13, 14, 15, 25, 28, 29, 30],
+    "expect_no_match": false
+  },
+  {
+    "id": 23,
+    "category_tag": "allergen",
+    "query": "Gluten-free entrees without fish or shellfish.",
+    "expected_filters": {"category": "entree", "gluten_free": true, "exclude_allergens": ["fish", "shellfish"]},
+    "expected_item_ids": [6, 7, 16, 19],
+    "expect_no_match": false
+  },
+  {
+    "id": 24,
+    "category_tag": "multi_filter",
+    "query": "Non-spicy dairy-free sides.",
+    "expected_filters": {"category": "side", "max_spice_level": 0, "exclude_allergens": ["dairy"]},
+    "expected_item_ids": [10],
+    "expect_no_match": false
+  },
+  {
+    "id": 25,
+    "category_tag": "boundary",
+    "query": "Everything priced at $5.00 or less.",
+    "expected_filters": {"max_price": 5.0},
+    "expected_item_ids": [10, 13, 14, 15, 25, 28, 30],
+    "expect_no_match": false
+  },
+  {
+    "id": 26,
+    "category_tag": "no_match",
+    "query": "Vegan dishes with beef.",
+    "expected_filters": {"vegan": true, "keyword": "beef"},
+    "expected_item_ids": [],
+    "expect_no_match": true
+  },
+  {
+    "id": 27,
+    "category_tag": "no_match",
+    "query": "Any desserts under $2?",
+    "expected_filters": {"category": "dessert", "max_price": 2.0},
+    "expected_item_ids": [],
+    "expect_no_match": true
+  },
+  {
+    "id": 28,
+    "category_tag": "no_match",
+    "query": "Drinks containing espresso.",
+    "expected_filters": {"category": "drink", "keyword": "espresso"},
+    "expected_item_ids": [],
+    "expect_no_match": true
+  },
+  {
+    "id": 29,
+    "category_tag": "no_match",
+    "query": "A gluten-free vegan burger under $5.",
+    "expected_filters": {"vegan": true, "gluten_free": true, "max_price": 5.0, "keyword": "burger"},
+    "expected_item_ids": [],
+    "expect_no_match": true
+  },
+  {
+    "id": 30,
+    "category_tag": "no_match",
+    "query": "Entrees ready in 5 minutes or less.",
+    "expected_filters": {"category": "entree", "max_prep_time": 5},
+    "expected_item_ids": [],
+    "expect_no_match": true
+  }
+]

@@ -6,84 +6,535 @@
 <title>Menu Assistant</title>
 <style>
   :root {
-    --ink: #1c2530; --paper: #f2f4f6; --card: #ffffff; --line: #d5dbe1;
-    --teal: #0f6e66; --teal-ink: #ffffff; --muted: #5d6975;
+    --ink: #1c2530;
+    --paper: #f2f4f6;
+    --card: #ffffff;
+    --line: #d5dbe1;
+    --teal: #0f6e66;
+    --teal-soft: #e6f3f1;
+    --teal-ink: #ffffff;
+    --muted: #5d6975;
+    --warn-bg: #fff6e6;
+    --warn-line: #f0cf8b;
+    --warn-ink: #704900;
+    --err-bg: #fdecea;
+    --err-line: #f1b5ae;
   }
   * { box-sizing: border-box; }
-  body { margin: 0; background: var(--paper); color: var(--ink);
-         font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
-  main { max-width: 640px; margin: 0 auto; height: 100dvh; display: flex; flex-direction: column; padding: 0 16px; }
-  header { padding: 20px 0 12px; }
-  h1 { margin: 0; font: 600 28px/1.2 Georgia, "Iowan Old Style", serif; }
-  header p { margin: 4px 0 0; color: var(--muted); }
-  #log { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; padding: 8px 0; }
-  .msg { max-width: 85%; padding: 10px 14px; border-radius: 14px; white-space: pre-wrap; }
-  .bot { background: var(--card); border: 1px solid var(--line); align-self: flex-start; border-bottom-left-radius: 4px; }
-  .me { background: var(--teal); color: var(--teal-ink); align-self: flex-end; border-bottom-right-radius: 4px; }
-  .err { background: #fdecea; border: 1px solid #f1b5ae; align-self: flex-start; }
-  #chips { display: flex; flex-wrap: wrap; gap: 8px; padding: 8px 0; }
-  #chips button { background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; font: inherit; cursor: pointer; }
-  #chips button:hover { border-color: var(--teal); }
-  form { display: flex; gap: 8px; padding: 8px 0 20px; }
-  input { flex: 1; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; font: inherit; background: var(--card); }
-  form button { padding: 0 20px; border: 0; border-radius: 10px; background: var(--teal); color: var(--teal-ink); font: inherit; font-weight: 600; cursor: pointer; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  main {
+    max-width: 780px;
+    margin: 0 auto;
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    padding: 0 16px;
+  }
+  header {
+    padding: 18px 0 12px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    border-bottom: 1px solid var(--line);
+  }
+  h1 {
+    margin: 0;
+    font: 600 26px/1.2 Georgia, "Iowan Old Style", serif;
+  }
+  header p {
+    margin: 4px 0 0;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  .demo-note {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  #reset-btn {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 7px 12px;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink);
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  #reset-btn:hover { border-color: var(--teal); color: var(--teal); }
+  #log {
+    flex: 1;
+    overflow-y: auto;
+    scrollbar-gutter: stable;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 14px 6px 14px 0;
+  }
+  .msg {
+    max-width: 92%;
+    padding: 11px 14px;
+    border-radius: 14px;
+  }
+  .msg-text { white-space: pre-wrap; }
+  .bot {
+    background: var(--card);
+    border: 1px solid var(--line);
+    align-self: flex-start;
+    border-bottom-left-radius: 4px;
+    width: min(100%, 680px);
+  }
+  .me {
+    background: var(--teal);
+    color: var(--teal-ink);
+    align-self: flex-end;
+    border-bottom-right-radius: 4px;
+  }
+  .err {
+    background: var(--err-bg);
+    border: 1px solid var(--err-line);
+    align-self: flex-start;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .retry-btn {
+    align-self: flex-start;
+    background: var(--card);
+    border: 1px solid var(--err-line);
+    border-radius: 8px;
+    padding: 4px 10px;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .results-wrap {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--line);
+  }
+  .results-label {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+  .results-label.relaxed {
+    color: var(--warn-ink);
+  }
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 10px;
+  }
+  .menu-card {
+    background: #fafbfc;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 11px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+  }
+  .card-name {
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--ink);
+  }
+  .card-price {
+    font-weight: 700;
+    color: var(--teal);
+    white-space: nowrap;
+  }
+  .card-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .card-meta span {
+    background: #eef1f4;
+    padding: 2px 7px;
+    border-radius: 999px;
+  }
+  .card-desc {
+    margin: 0;
+    font-size: 13px;
+    color: var(--ink);
+  }
+  .badge-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+  .badge {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 999px;
+  }
+  .badge-diet {
+    background: var(--teal-soft);
+    color: var(--teal);
+  }
+  .badge-allergen {
+    background: var(--warn-bg);
+    border: 1px solid var(--warn-line);
+    color: var(--warn-ink);
+  }
+  .badge-safe {
+    background: #eef6ee;
+    color: #216126;
+  }
+  .card-ingredients {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.35;
+  }
+  .no-match-box {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: var(--warn-bg);
+    border: 1px solid var(--warn-line);
+    color: var(--warn-ink);
+    font-size: 13px;
+  }
+  .no-match-title {
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .suggest-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+  }
+  .suggest-row button {
+    background: var(--card);
+    border: 1px solid var(--warn-line);
+    border-radius: 999px;
+    padding: 4px 10px;
+    font: inherit;
+    font-size: 12px;
+    cursor: pointer;
+    color: var(--ink);
+  }
+  .suggest-row button:hover { border-color: var(--teal); }
+  #chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 6px 0;
+  }
+  #chips button {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 6px 12px;
+    font: inherit;
+    font-size: 13px;
+    cursor: pointer;
+  }
+  #chips button:hover { border-color: var(--teal); color: var(--teal); }
+  form {
+    display: flex;
+    gap: 8px;
+    padding: 8px 0 18px;
+  }
+  input {
+    flex: 1;
+    min-width: 0;
+    padding: 12px 14px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    font: inherit;
+    background: var(--card);
+  }
+  form button {
+    padding: 0 20px;
+    border: 0;
+    border-radius: 10px;
+    background: var(--teal);
+    color: var(--teal-ink);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }
   form button:disabled { opacity: .5; cursor: default; }
   :focus-visible { outline: 3px solid #f2b84b; outline-offset: 2px; }
+
+  @media (max-width: 520px) {
+    main { padding: 0 12px; }
+    h1 { font-size: 22px; }
+    .msg { max-width: 96%; }
+    .card-grid { grid-template-columns: 1fr; }
+    form button { padding: 0 15px; }
+  }
 </style>
 </head>
 <body>
 <main>
   <header>
-    <h1>Menu Assistant</h1>
-    <p>Ask what is good, what fits your diet, or what fits your budget.</p>
+    <div>
+      <h1>Menu Assistant</h1>
+      <p>Ask by diet, allergens, prep time, spice level, calories, or budget.</p>
+      <div class="demo-note">Sample local demo menu &mdash; allergen labels are illustrative only.</div>
+    </div>
+    <button id="reset-btn" type="button">New chat</button>
   </header>
   <div id="log" aria-live="polite"></div>
   <div id="chips"></div>
   <form id="form">
-    <input id="input" placeholder="Try: vegan under $12" autocomplete="off" aria-label="Your message">
+    <input id="input" placeholder="Try: vegan nut-free entree under $13" autocomplete="off" aria-label="Your message">
     <button id="send">Send</button>
   </form>
 </main>
 <script>
-const log = document.getElementById("log"), form = document.getElementById("form"),
-      input = document.getElementById("input"), send = document.getElementById("send"),
-      chips = document.getElementById("chips");
+const log = document.getElementById("log"),
+      form = document.getElementById("form"),
+      input = document.getElementById("input"),
+      send = document.getElementById("send"),
+      chips = document.getElementById("chips"),
+      resetBtn = document.getElementById("reset-btn");
+
+const STARTERS = [
+  "Vegan under $12",
+  "Nut-free dessert",
+  "Ready in 10 minutes or less",
+  "Spicy gluten-free entree"
+];
+
+const RELAX_SUGGESTIONS = [
+  "Show all vegan items",
+  "Show gluten-free entrees",
+  "Anything under $10",
+  "Items with no listed allergens"
+];
+
 let sessionId = null;
 
-function add(text, cls) {
-  const d = document.createElement("div");
-  d.className = "msg " + cls; d.textContent = text;
-  log.appendChild(d); log.scrollTop = log.scrollHeight; return d;
+function el(tag, cls, text) {
+  const node = document.createElement(tag);
+  if (cls) node.className = cls;
+  if (text !== undefined) node.textContent = text;
+  return node;
+}
+
+function formatSpice(level) {
+  if (level === 0) return "No spice";
+  if (level === 1) return "Mild spice";
+  if (level === 2) return "Medium spice";
+  return "Hot spice";
+}
+
+function formatAllergen(name) {
+  return name.replace(/_/g, " ");
+}
+
+function buildCard(item) {
+  const card = el("article", "menu-card");
+
+  const top = el("div", "card-top");
+  top.appendChild(el("div", "card-name", item.name));
+  top.appendChild(el("div", "card-price", "$" + Number(item.price).toFixed(2)));
+  card.appendChild(top);
+
+  const meta = el("div", "card-meta");
+  meta.appendChild(el("span", "", item.category));
+  meta.appendChild(el("span", "", item.calories + " cal"));
+  meta.appendChild(el("span", "", item.prep_time + " min"));
+  meta.appendChild(el("span", "", formatSpice(item.spice_level)));
+  card.appendChild(meta);
+
+  card.appendChild(el("p", "card-desc", item.description));
+
+  const badges = el("div", "badge-row");
+  if (item.vegan) {
+    badges.appendChild(el("span", "badge badge-diet", "Vegan"));
+  } else if (item.vegetarian) {
+    badges.appendChild(el("span", "badge badge-diet", "Vegetarian"));
+  }
+  if (item.gluten_free) {
+    badges.appendChild(el("span", "badge badge-diet", "Gluten-Free"));
+  }
+  if (item.allergens && item.allergens.length > 0) {
+    badges.appendChild(
+      el("span", "badge badge-allergen", "Allergens: " + item.allergens.map(formatAllergen).join(", "))
+    );
+  } else {
+    badges.appendChild(el("span", "badge badge-safe", "No listed allergens"));
+  }
+  card.appendChild(badges);
+
+  if (item.ingredients && item.ingredients.length > 0) {
+    card.appendChild(el("div", "card-ingredients", "Ingredients: " + item.ingredients.join(", ")));
+  }
+
+  return card;
+}
+
+function appendFormattedText(container, text) {
+  const lines = String(text || "").split("\n");
+  let list = null;
+
+  function appendInlineBold(target, lineText) {
+    const parts = lineText.split(/(\*\*[^*]+\*\*)/g);
+    parts.forEach(part => {
+      if (part.startsWith("**") && part.endsWith("**") && part.length > 4) {
+        target.appendChild(el("strong", "", part.slice(2, -2)));
+      } else if (part) {
+        target.appendChild(document.createTextNode(part));
+      }
+    });
+  }
+
+  lines.forEach(line => {
+    const bulletMatch = line.match(/^\s*[-*]\s+(.+)$/);
+    if (bulletMatch) {
+      if (!list) {
+        list = document.createElement("ul");
+        list.style.margin = "6px 0";
+        list.style.paddingLeft = "18px";
+        container.appendChild(list);
+      }
+      const li = document.createElement("li");
+      appendInlineBold(li, bulletMatch[1]);
+      list.appendChild(li);
+    } else {
+      list = null;
+      const p = document.createElement("div");
+      if (line.trim() === "") {
+        p.style.height = "6px";
+      } else {
+        appendInlineBold(p, line);
+      }
+      container.appendChild(p);
+    }
+  });
+}
+
+function renderBotReply(container, data) {
+  container.innerHTML = "";
+  container.className = "msg bot";
+  const textWrap = el("div", "msg-text");
+  appendFormattedText(textWrap, data.reply);
+  container.appendChild(textWrap);
+
+  const items = Array.isArray(data.items) ? data.items : [];
+  if (items.length > 0) {
+    const wrap = el("div", "results-wrap");
+    const labelText = data.relaxed_match
+      ? "No exact match \u2014 closest options (" + items.length + ")"
+      : items.length + (items.length === 1 ? " matching item" : " matching items");
+    wrap.appendChild(el("div", data.relaxed_match ? "results-label relaxed" : "results-label", labelText));
+
+    const grid = el("div", "card-grid");
+    items.forEach(item => grid.appendChild(buildCard(item)));
+    wrap.appendChild(grid);
+    container.appendChild(wrap);
+  } else if (data.no_match) {
+    const box = el("div", "no-match-box");
+    box.appendChild(el("div", "no-match-title", "No menu items matched all of those filters."));
+    box.appendChild(el("div", "", "Try relaxing one constraint or pick a quick search below:"));
+    const row = el("div", "suggest-row");
+    RELAX_SUGGESTIONS.forEach(prompt => {
+      const b = el("button", "", prompt);
+      b.type = "button";
+      b.onclick = () => ask(prompt);
+      row.appendChild(b);
+    });
+    box.appendChild(row);
+    container.appendChild(box);
+  }
+}
+
+function addMessage(text, cls) {
+  const d = el("div", "msg " + cls);
+  d.appendChild(el("div", "msg-text", text));
+  log.appendChild(d);
+  log.scrollTop = log.scrollHeight;
+  return d;
+}
+
+function renderStarters() {
+  chips.innerHTML = "";
+  STARTERS.forEach(t => {
+    const b = el("button", "", t);
+    b.type = "button";
+    b.onclick = () => ask(t);
+    chips.appendChild(b);
+  });
+}
+
+function resetChat() {
+  sessionId = null;
+  log.innerHTML = "";
+  addMessage("Hi! Tell me what you're craving, your budget, or any dietary or allergen needs.", "bot");
+  renderStarters();
+  input.focus();
 }
 
 async function ask(text) {
   chips.innerHTML = "";
-  add(text, "me");
-  const wait = add("Looking at the menu...", "bot");
+  addMessage(text, "me");
+  const wait = addMessage("Searching the menu...", "bot");
   send.disabled = true;
   try {
-    const r = await fetch("/api/chat", { method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ message: text, session_id: sessionId }) });
+    const r = await fetch("/api/chat", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ message: text, session_id: sessionId })
+    });
     const data = await r.json();
     if (!r.ok) throw new Error(data.detail || "Request failed");
-    sessionId = data.session_id; wait.textContent = data.reply;
+    sessionId = data.session_id;
+    renderBotReply(wait, data);
   } catch (e) {
-    wait.className = "msg err"; wait.textContent = "Something went wrong: " + e.message;
+    wait.innerHTML = "";
+    wait.className = "msg err";
+    wait.appendChild(el("div", "msg-text", "Something went wrong: " + e.message));
+    const retry = el("button", "retry-btn", "Retry");
+    retry.type = "button";
+    retry.onclick = () => {
+      wait.remove();
+      ask(text);
+    };
+    wait.appendChild(retry);
   }
-  send.disabled = false; input.focus(); log.scrollTop = log.scrollHeight;
+  send.disabled = false;
+  input.focus();
+  log.scrollTop = log.scrollHeight;
 }
 
 form.addEventListener("submit", e => {
   e.preventDefault();
-  const t = input.value.trim(); if (!t) return;
-  input.value = ""; ask(t);
+  const t = input.value.trim();
+  if (!t) return;
+  input.value = "";
+  ask(t);
 });
 
-add("Hi! What are you in the mood for?", "bot");
-["Vegan options", "Something spicy under $13", "Gluten free dessert", "Lowest calorie entree"].forEach(t => {
-  const b = document.createElement("button"); b.type = "button"; b.textContent = t;
-  b.onclick = () => ask(t); chips.appendChild(b);
-});
+resetBtn.addEventListener("click", resetChat);
+resetChat();
 </script>
 </body>
 </html>
