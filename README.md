@@ -122,6 +122,15 @@ Cucumber Mint Cooler: $4.00
    python eval/run_benchmark.py --mode all --out eval/live_results.json
    ```
 
+### Latest recorded results
+
+- **Offline SQLite filters** (`eval/offline_results.json`): **30/30** passed; FastAPI contract checks: **6/6** passed.
+- **Live Gemini (`gemini-3.5-flash-lite`)** (`eval/live_results.json`):
+  - Tool calls invoked: **26/30**
+  - Exact item-set match: **19/30** (misses were mainly `max_price` omitted from tool args in favor of prose filtering, 2 transient HTTP `502`/`503` API errors, and 2 skipped tool calls)
+  - Answer fidelity (no hallucinated menu items): **28/30** (all 28 non-error responses)
+  - No-match handling: **2/5** (on the other 3 no-match cases, the model either omitted a constraint or skipped the tool call)
+
 ## HTTP API
 
 ### `GET /`
