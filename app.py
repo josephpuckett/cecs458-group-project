@@ -1,6 +1,6 @@
 import os
 import uuid
-from contextlib import asynccontextmanager
+from contextlib import asynccontextmanager, closing
 from pathlib import Path
 
 from dotenv import load_dotenv
@@ -67,7 +67,7 @@ def _dedupe_items(items: list[dict]) -> list[dict]:
 @app.get("/api/health")
 def health():
     db_path = ensure_db()
-    with get_connection(db_path) as conn:
+    with closing(get_connection(db_path)) as conn:
         count = conn.execute("SELECT COUNT(*) FROM menu_items").fetchone()[0]
     return {
         "status": "ok",
@@ -102,16 +102,15 @@ def chat(body: ChatIn):
         _search_trace.reset(token)
 
     searched = len(trace) > 0
-    last_non_empty = next(
-        (_dedupe_items(call["items"]) for call in reversed(trace) if call["items"]),
-        [],
+    matched_items = _dedupe_items(
+        [item for call in trace for item in call["items"]]
     )
-    no_match = searched and len(last_non_empty) == 0
-    relaxed_match = searched and len(trace[0]["items"]) == 0 and len(last_non_empty) > 0
+    no_match = searched and len(matched_items) == 0
+    relaxed_match = searched and len(trace[0]["items"]) == 0 and len(matched_items) > 0
 
     return {
         "reply": reply.text or "Sorry, I came up empty. Try asking another way.",
-        "items": last_non_empty,
+        "items": matched_items,
         "searched": searched,
         "no_match": no_match,
         "relaxed_match": relaxed_match,

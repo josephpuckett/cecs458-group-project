@@ -331,6 +331,8 @@ const RELAX_SUGGESTIONS = [
 ];
 
 let sessionId = null;
+let activeController = null;
+let chatGeneration = 0;
 
 function el(tag, cls, text) {
   const node = document.createElement(tag);
@@ -486,7 +488,13 @@ function renderStarters() {
 }
 
 function resetChat() {
+  chatGeneration += 1;
+  if (activeController) {
+    activeController.abort();
+    activeController = null;
+  }
   sessionId = null;
+  send.disabled = false;
   log.innerHTML = "";
   addMessage("Hi! Tell me what you're craving, your budget, or any dietary or allergen needs.", "bot");
   renderStarters();
@@ -494,6 +502,13 @@ function resetChat() {
 }
 
 async function ask(text) {
+  const gen = chatGeneration;
+  if (activeController) {
+    activeController.abort();
+  }
+  const controller = new AbortController();
+  activeController = controller;
+
   chips.innerHTML = "";
   addMessage(text, "me");
   const wait = addMessage("Searching the menu...", "bot");
@@ -502,13 +517,16 @@ async function ask(text) {
     const r = await fetch("/api/chat", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ message: text, session_id: sessionId })
+      body: JSON.stringify({ message: text, session_id: sessionId }),
+      signal: controller.signal
     });
     const data = await r.json();
+    if (gen !== chatGeneration) return;
     if (!r.ok) throw new Error(data.detail || "Request failed");
     sessionId = data.session_id;
     renderBotReply(wait, data);
   } catch (e) {
+    if (e.name === "AbortError" || gen !== chatGeneration) return;
     wait.innerHTML = "";
     wait.className = "msg err";
     wait.appendChild(el("div", "msg-text", "Something went wrong: " + e.message));
@@ -519,10 +537,16 @@ async function ask(text) {
       ask(text);
     };
     wait.appendChild(retry);
+  } finally {
+    if (activeController === controller) {
+      activeController = null;
+    }
+    if (gen === chatGeneration) {
+      send.disabled = false;
+      input.focus();
+      log.scrollTop = log.scrollHeight;
+    }
   }
-  send.disabled = false;
-  input.focus();
-  log.scrollTop = log.scrollHeight;
 }
 
 form.addEventListener("submit", e => {

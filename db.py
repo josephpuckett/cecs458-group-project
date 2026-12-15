@@ -4,6 +4,7 @@ import hashlib
 import json
 import sqlite3
 import threading
+from contextlib import closing
 from pathlib import Path
 
 DB_PATH = Path(__file__).parent / "menu.db"
@@ -69,7 +70,7 @@ def ensure_db(
     """Create the SQLite schema and seed it from menu.json when missing or changed."""
     with _SEED_LOCK:
         digest = _file_sha256(json_path)
-        with get_connection(db_path) as conn:
+        with closing(get_connection(db_path)) as conn, conn:
             conn.executescript(SCHEMA_SQL)
             row = conn.execute(
                 "SELECT value FROM _meta WHERE key = 'menu_json_sha256'"
@@ -134,7 +135,7 @@ def main() -> None:
     )
     args = parser.parse_args()
     path = ensure_db(force=args.reseed)
-    with get_connection(path) as conn:
+    with closing(get_connection(path)) as conn:
         count = conn.execute("SELECT COUNT(*) FROM menu_items").fetchone()[0]
     print(f"Seeded {count} menu items into {path}")
 

@@ -1,4 +1,5 @@
 """Menu search backed by SQLite. search_menu is handed to Gemini as a tool."""
+from contextlib import closing
 from contextvars import ContextVar
 from pathlib import Path
 from typing import Optional
@@ -95,7 +96,7 @@ def _hydrate_items(conn, rows) -> list[dict]:
 def load_menu(db_path: Path = DB_PATH) -> list[dict]:
     """Load all menu items from the SQLite database."""
     ensure_db(db_path=db_path)
-    with get_connection(db_path) as conn:
+    with closing(get_connection(db_path)) as conn:
         rows = conn.execute("SELECT * FROM menu_items ORDER BY id").fetchall()
         return _hydrate_items(conn, rows)
 
@@ -179,7 +180,7 @@ def search_menu(
     where_sql = f"WHERE {' AND '.join(clauses)}" if clauses else ""
     sql = f"SELECT m.* FROM menu_items m {where_sql} ORDER BY m.id"
 
-    with get_connection() as conn:
+    with closing(get_connection()) as conn:
         rows = conn.execute(sql, params).fetchall()
         results = _hydrate_items(conn, rows)
 
