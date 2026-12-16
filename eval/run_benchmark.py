@@ -173,6 +173,12 @@ def _post_with_retry(test_client: TestClient, query: str, max_retries: int = 3):
             print(f"  Rate-limited (429), waiting {wait_s:.1f}s before retry...", flush=True)
             time.sleep(wait_s)
             continue
+        if resp.status_code == 502 and "503" in resp.text and attempt < max_retries:
+            # Model overloaded (503 UNAVAILABLE); back off and retry instead of scoring it as a miss.
+            wait_s = 10.0 * (attempt + 1)
+            print(f"  Model overloaded (503), waiting {wait_s:.1f}s before retry...", flush=True)
+            time.sleep(wait_s)
+            continue
         return resp
     return resp
 
@@ -246,6 +252,7 @@ def run_live_gemini_eval(cases: list[dict], delay_seconds: float = 4.5) -> dict:
                 {
                     "id": case["id"],
                     "query": case["query"],
+                    "reply": payload["reply"],
                     "searched": searched,
                     "tool_calls": payload["tool_calls"],
                     "expected_ids": case["expected_item_ids"],
