@@ -110,17 +110,31 @@ Cucumber Mint Cooler: $4.00
 
 `eval/benchmark_30.json` defines 30 test queries covering multi-filter `AND` queries, allergen exclusions, prep time, ingredient keywords, boundary prices, and deliberate no-match queries.
 
-1. Run offline SQLite filter verification (30/30 queries) and FastAPI contract tests:
+1. Validate the menu data and independently re-derive the benchmark answer key (no SQLite or Gemini involved):
+
+   ```bash
+   python eval/validate_menu.py
+   ```
+
+2. Run offline SQLite filter verification (30/30 queries) and FastAPI contract tests:
 
    ```bash
    python eval/run_benchmark.py --mode offline --out eval/offline_results.json
    ```
 
-2. With a valid `GEMINI_API_KEY` in `.env`, evaluate live Gemini query interpretation, tool calling, empty-result handling, and answer fidelity across all 30 queries:
+3. With a valid `GEMINI_API_KEY` in `.env`, evaluate live Gemini query interpretation, tool calling, empty-result handling, and answer fidelity across all 30 queries:
 
    ```bash
    python eval/run_benchmark.py --mode all --out eval/live_results.json
    ```
+
+4. Re-score a saved live run (no Gemini calls) for strict match, per-filter constraint accuracy, card precision/recall, and a per-category breakdown:
+
+   ```bash
+   python eval/score_results.py eval/live_results.json --out eval/live_scored.json
+   ```
+
+The full write-up with failure analysis is in [`eval/RESULTS.md`](eval/RESULTS.md).
 
 ### Latest recorded results
 
@@ -130,6 +144,7 @@ Cucumber Mint Cooler: $4.00
   - Exact item-set match: **19/30** (misses were mainly `max_price` omitted from tool args in favor of prose filtering, 2 transient HTTP `502`/`503` API errors, and 2 skipped tool calls)
   - Answer fidelity (no hallucinated menu items): **28/30** (all 28 non-error responses)
   - No-match handling: **2/5** (on the other 3 no-match cases, the model either omitted a constraint or skipped the tool call)
+- **Re-scored** (`eval/live_scored.json`, API errors excluded, relaxed fallbacks on no-match queries allowed): strict match **20/28**, no-match handled **2/5**, mean card precision/recall **0.905/0.957**. `max_price` was dropped from the tool call in **7/7** price-limited queries; apart from the contradictory "vegan dishes with beef" query, every other filter was passed correctly whenever the tool was called. See [`eval/RESULTS.md`](eval/RESULTS.md).
 
 ## HTTP API
 
@@ -226,5 +241,8 @@ Every supplied filter in `search_menu` is combined with `AND` logic. `category` 
 | `static/index.html`     | Responsive browser chat interface rendering item cards, no-match states, and errors.     |
 | `eval/benchmark_30.json`| 30-query benchmark covering filters, allergens, prep times, ingredients, and no-match.   |
 | `eval/run_benchmark.py` | Offline SQLite + FastAPI contract runner and optional live Gemini benchmark script.      |
+| `eval/validate_menu.py` | Menu data validation (schema, dietary/allergen consistency) and independent answer-key check. |
+| `eval/score_results.py` | Re-scores a saved live run: strict match, constraint accuracy, card precision/recall.    |
+| `eval/RESULTS.md`       | Evaluation summary: filter accuracy, answer issues, failure analysis, limitations.       |
 | `pyproject.toml`        | Python version and package dependency declarations.                                      |
 | `.env.example`          | Example environment-variable configuration; put your real key in `.env`.                 |
